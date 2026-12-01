@@ -10,27 +10,18 @@
   <meta property="og:title" content="{{.Title}} | {{.SiteName}}">
   <meta property="og:description" content="{{.Description}}">
   <link href="/css/style.css" rel="stylesheet" type="text/css">
-  <link href="/css/syntax.css" rel="stylesheet" type="text/css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <title>{{.Title}} | {{.SiteName}}</title>
 </head>
 
 <body>
-<a class="blog-index" href="/blog">← Blog index</a>
+{{template "nav" .}}
 
 <article>
   <h1>{{.Title}}</h1>
   <time>{{formatDate .RawDate}}</time>
   {{.Content}}
 </article>
-<script>
-document.querySelectorAll('a[href^="http"]').forEach(a => {
-  if (a.hostname !== location.hostname) {
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-  }
-});
-</script>
 </body>
 </html>
 {{end}}

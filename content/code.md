@@ -1,5 +1,5 @@
 ---
-title: "Projects"
+title: "Code"
 date: 2026-02-13
 description: "Projects by Arpan Ghosh"
 draft: false

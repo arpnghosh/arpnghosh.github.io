@@ -18,9 +18,6 @@ import (
 	"github.com/yuin/goldmark/extension"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer/html"
-
-	chromahtml "github.com/alecthomas/chroma/v2/formatters/html"
-	highlighting "github.com/yuin/goldmark-highlighting/v2"
 )
 
 var (
@@ -188,11 +185,6 @@ func main() {
 	md := goldmark.New(
 		goldmark.WithExtensions(
 			extension.Footnote,
-			highlighting.NewHighlighting(
-				highlighting.WithFormatOptions(
-					chromahtml.WithClasses(true),
-				),
-			),
 		),
 		goldmark.WithParserOptions(parser.WithAutoHeadingID()),
 		goldmark.WithRendererOptions(html.WithUnsafe()),
@@ -233,9 +225,9 @@ func main() {
 		return blogPosts[i].RawDate.After(blogPosts[j].RawDate)
 	})
 
-	// Parse standalone pages (about, now, projects)
+	// Parse standalone pages (about, now, code)
 	var standalonePages []Page
-	standaloneFiles := []string{"content/about.md", "content/now.md", "content/projects.md"}
+	standaloneFiles := []string{"content/about.md", "content/now.md", "content/code.md"}
 	for _, path := range standaloneFiles {
 		if _, err := os.Stat(path); err != nil {
 			continue
@@ -261,7 +253,7 @@ func main() {
 	}
 
 	// Copy CSS
-	cssFiles := []string{"style.css", "syntax.css"}
+	cssFiles := []string{"style.css"}
 	for _, cssFile := range cssFiles {
 		src, err := os.ReadFile(filepath.Join("public/style", cssFile))
 		if err != nil {
@@ -276,6 +268,13 @@ func main() {
 	if _, err := os.Stat("public/images"); err == nil {
 		if err := copyDir("public/images", "build/images", nil); err != nil {
 			log.Fatalf("Error copying images: %v", err)
+		}
+	}
+
+	// Copy media (fonts, etc.)
+	if _, err := os.Stat("public/media"); err == nil {
+		if err := copyDir("public/media", "build/media", nil); err != nil {
+			log.Fatalf("Error copying media: %v", err)
 		}
 	}
 
